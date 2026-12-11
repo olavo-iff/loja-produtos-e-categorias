@@ -1,9 +1,6 @@
 import mysql.connector
 from mysql.connector import Error, IntegrityError, DataError, OperationalError, ProgrammingError
 
-# ==============================================================================
-# ETAPA 4 - CONEXÃO ENTRE PYTHON E MYSQL
-# ==============================================================================
 def conectar():
     """Estabelece e retorna a conexão com o banco de dados MySQL."""
     try:
@@ -24,9 +21,6 @@ def conectar():
     
     return None
 
-# ==============================================================================
-# FUNÇÕES AUXILIARES DE ENTRADA SEGURA (TRATAMENTO DE ValueError)
-# ==============================================================================
 def ler_inteiro(mensagem):
     """Lê um número inteiro tratando entradas não numéricas."""
     while True:
@@ -45,11 +39,6 @@ def ler_decimal(mensagem):
             return valor
         except ValueError:
             print("Entrada inválida! Digite um valor numérico válido (ex: 49.90).")
-
-# Teste rápido apenas para validar este bloco (apagaremos depois)
-# ==============================================================================
-# ETAPA 5 - CRUD ENTIDADE 1: CATEGORIAS
-# ==============================================================================
 
 def cadastrar_categorias(conexao):
     print("\n--- CADASTRAR NOVA CATEGORIA ---")
@@ -177,9 +166,6 @@ def excluir_categorias(conexao):
     print("\n--- EXCLUIR CATEGORIA ---")
     if not listar_categorias(conexao):
         return
-# ==============================================================================
-# ETAPA 5 - CRUD ENTIDADE 2: PRODUTOS
-# ==============================================================================
 
 def cadastrar_produtos(conexao):
     print("\n--- CADASTRAR NOVO PRODUTO ---")
@@ -381,11 +367,6 @@ def excluir_produtos(conexao):
     finally:
         cursor.close()
 
-
-# ==============================================================================
-# ETAPA 6 - CONSULTA ENVOLVENDO AS DUAS ENTIDADES (INNER JOIN)
-# ==============================================================================
-
 def listar_relacionamentos(conexao):
     print("\n--- CATÁLOGO COMPLETO (PRODUTOS E SUAS CATEGORIAS - INNER JOIN) ---")
     cursor = conexao.cursor()
@@ -444,9 +425,6 @@ def listar_relacionamentos(conexao):
         print(f"Erro ao excluir categoria: {erro}")
     finally:
         cursor.close()
-# ==============================================================================
-# ETAPA 5 - CRUD ENTIDADE 2: PRODUTOS
-# ==============================================================================
 
 def cadastrar_produtos(conexao):
     print("\n--- CADASTRAR NOVO PRODUTO ---")
@@ -648,11 +626,6 @@ def excluir_produtos(conexao):
     finally:
         cursor.close()
 
-
-# ==============================================================================
-# ETAPA 6 - CONSULTA ENVOLVENDO AS DUAS ENTIDADES (INNER JOIN)
-# ==============================================================================
-
 def listar_relacionamentos(conexao):
     print("\n--- CATÁLOGO COMPLETO (PRODUTOS E SUAS CATEGORIAS - INNER JOIN) ---")
     cursor = conexao.cursor()
@@ -685,11 +658,6 @@ def listar_relacionamentos(conexao):
         print(f"Erro ao consultar relacionamentos: {erro}")
     finally:
         cursor.close()
-
-
-# ==============================================================================
-# ETAPA 8 - CONSTRUÇÃO DOS MENUS
-# ==============================================================================
 
 def menu_categorias(conexao):
     while True:
